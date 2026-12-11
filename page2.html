@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OBMC LP</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        .navbar-obmc {
+            background-color: #ffffff;
+            border-bottom: 3px solid #0b3d75;
+            padding: 10px 0;
+        }
+        .brand-text {
+            color: #0b3d75;
+            font-size: 0.72rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+        .nav-link {
+            color: #222 !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0 6px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #0b3d75 !important;
+            font-weight: 700;
+        }
+        .btn-portal {
+            background-color: #0b3d75;
+            color: #fff;
+            border-radius: 50px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-portal:hover {
+            background-color: #082b54;
+            color: #fff;
+        }
+       .obmc-subtitle {
+           color: #0b3d75;
+           font-weight: 600;
+           font-size: 0.95rem;
+        }
+       .obmc-title {
+         color: #0b3d75;
+         font-weight: 400;
+         }
+        .hero-wrapper, .programs-wrapper, .campuses-wrapper {
+            position: relative;
+        }
+        .butterfly-right-top {
+            position: absolute;
+            right: -30px;
+            top: 40px;
+            width: 230px;
+            height: 230px;
+            background: rgba(244, 182, 194, 0.42);
+            border-radius: 230px 0 230px 0;
+            z-index: -1;
+        }
+        .butterfly-right-bottom {
+            position: absolute;
+            right: -30px;
+            top: 275px;
+            width: 190px;
+            height: 190px;
+            background: rgba(169, 214, 229, 0.45);
+            border-radius: 0 190px 0 190px;
+            z-index: -1;
+        }
+        .butterfly-left-top {
+            position: absolute;
+            left: -30px;
+            bottom: 140px;
+            width: 220px;
+            height: 220px;
+            background: rgba(252, 232, 166, 0.55);
+            border-radius: 0 220px 0 220px;
+            z-index: -1;
+        }
+        .butterfly-left-bottom {
+            position: absolute;
+            left: -30px;
+            bottom: -30px;
+            width: 175px;
+            height: 175px;
+            background: rgba(169, 214, 229, 0.45);
+            border-radius: 175px 0 175px 0;
+            z-index: -1;
+        }
+        .grid-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .grid-caption {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #222;
+            margin-top: 8px;
+        }
+        .grid-caption span {
+            font-weight: 400;
+            color: #555;
+        }
+        .footer-obmc {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.82rem;
+            color: #555;
+        }
+        .footer-heading {
+            color: #0b3d75;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+
+        /* ---- Courses page only ---- */
+        .course-card {
+            height: 100%;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-top: 5px solid var(--course-color, #0b3d75);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+        .course-card h3 {
+            color: #0b3d75;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .course-age {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .course-card p {
+            font-size: 0.9rem;
+            color: #444;
+        }
+        .course-meta {
+            list-style: none;
+            padding: 0;
+            margin: auto 0 16px;
+            font-size: 0.85rem;
+            color: #444;
+        }
+        .course-meta li {
+            padding: 4px 0;
+        }
+        .course-meta i {
+            color: #0b3d75;
+            margin-right: 8px;
+        }
+        .btn-course {
+            align-self: flex-start;
+            background-color: #0b3d75;
+            color: #fff;
+            border-radius: 50px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-course:hover {
+            background-color: #082b54;
+            color: #fff;
+        }
+        .cta-band {
+            background-color: #eaf4f8;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg navbar-obmc sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+             <img src="obob.png" alt="OBMC Logo" height="45" class="me-2">
+               <div class="brand-text">
+             OPERATION BROTHERHOOD<br>MONTESSORI CENTER
+               </div>
+               </a>
+               
+
+
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+
+
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home Page</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="page2.html">Courses Offer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page3.html">Enroll Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page4.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="page5.html">About the Group Members</a></li>
+                </ul>
+                <a href="page3.html" class="btn btn-portal">My Portal</a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <section class="hero-wrapper py-5 text-center">
+        <div class="butterfly-right-top d-none d-md-block"></div>
+        <div class="butterfly-right-bottom d-none d-md-block"></div>
+
+
+        <div class="container py-4">
+            <p class="obmc-subtitle mb-2">Operation Brotherhood Montessori Center</p>
+            <h1 class="obmc-title display-5 mb-3">Courses offered</h1>
+            <p class="mx-auto text-secondary" style="max-width: 620px;">
+                From Casa to senior high, every OBMC program lets children learn at their own pace
+                through hands-on materials and guidance from trained Montessori teachers.
+            </p>
+        </div>
+    </section>
+
+
+
+
+    <section class="programs-wrapper pb-5">
+        <div class="butterfly-left-top d-none d-md-block"></div>
+        <div class="butterfly-left-bottom d-none d-md-block"></div>
+
+
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" style="--course-color: #f4b6c2;">
+                        <h3>Casa</h3>
+                        <div class="course-age">Early childhood</div>
+                        <p>The first classroom experience, where young children build independence, language, and coordination through hands-on Montessori materials.</p>
+                        <ul class="course-meta">
+                            <li><i class="bi bi-clock"></i>Schedule: to be updated</li>
+                            <li><i class="bi bi-cash-coin"></i>Tuition: to be updated</li>
+                        </ul>
+                        <a href="page3.html" class="btn btn-course">Enroll now</a>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" style="--course-color: #fce8a6;">
+                        <h3>Primary</h3>
+                        <div class="course-age">Grades 1 to 3</div>
+                        <p>Children strengthen reading, writing, and math, and start exploring science and culture through guided projects.</p>
+                        <ul class="course-meta">
+                            <li><i class="bi bi-clock"></i>Schedule: to be updated</li>
+                            <li><i class="bi bi-cash-coin"></i>Tuition: to be updated</li>
+                        </ul>
+                        <a href="page3.html" class="btn btn-course">Enroll now</a>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" style="--course-color: #a9d6e5;">
+                        <h3>Intermediate</h3>
+                        <div class="course-age">Grades 4 to 6</div>
+                        <p>Students take on deeper research, abstract thinking, and group work while growing in responsibility.</p>
+                        <ul class="course-meta">
+                            <li><i class="bi bi-clock"></i>Schedule: to be updated</li>
+                            <li><i class="bi bi-cash-coin"></i>Tuition: to be updated</li>
+                        </ul>
+                        <a href="page3.html" class="btn btn-course">Enroll now</a>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" style="--course-color: #f4b6c2;">
+                        <h3>Junior High</h3>
+                        <div class="course-age">Grades 7 to 10</div>
+                        <p>Adolescents build academic skills, leadership, and community involvement through a curriculum rooted in real-world work.</p>
+                        <ul class="course-meta">
+                            <li><i class="bi bi-clock"></i>Schedule: to be updated</li>
+                            <li><i class="bi bi-cash-coin"></i>Tuition: to be updated</li>
+                        </ul>
+                        <a href="page3.html" class="btn btn-course">Enroll now</a>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card" style="--course-color: #fce8a6;">
+                        <h3>Senior High</h3>
+                        <div class="course-age">Grades 11 to 12</div>
+                        <p>Students prepare for college and career with focused studies, independent projects, and guidance from our teachers.</p>
+                        <ul class="course-meta">
+                            <li><i class="bi bi-clock"></i>Schedule: to be updated</li>
+                            <li><i class="bi bi-cash-coin"></i>Tuition: to be updated</li>
+                        </ul>
+                        <a href="page3.html" class="btn btn-course">Enroll now</a>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <div class="cta-band text-center p-4 p-md-5 mt-5">
+                <h2 class="obmc-title h4 mb-2">Not sure which program fits your child?</h2>
+                <p class="mb-3">Tell us your child's grade level and we will point you to the right program.</p>
+                <a href="page4.html" class="btn btn-portal">Contact us</a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <footer class="footer-obmc py-5 mt-4">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+               <div class="col-md-5 d-flex align-items-center">
+    <img src="obob.png" alt="OBMC Logo" height="50" class="me-3">
+    <div class="brand-text" style="font-size: 0.8rem;">
+        OPERATION BROTHERHOOD<br>MONTESSORI CENTER
+            </div>
+         </div>
+                <div class="col-md-4">
+                    <h6 class="footer-heading">Location</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li>Angeles City, Pampanga</li>
+                        <li>Fairview, Quezon City</li>
+                        <li>Greenhills, San Juan City</li>
+                        <li>B.F. Homes, Las Piñas City</li>
+                        <li>Sta. Ana, Manila City</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="footer-heading">Contact</h6>
+                    <p class="mb-1">+63 2 8722 9720 to 26</p>
+                    <p class="mb-2">info@obmontessori.edu.ph</p>
+                    <div class="fs-5 text-dark">
+                        <i class="bi bi-facebook me-2"></i>
+                        <i class="bi bi-instagram me-2"></i>
+                        <i class="bi bi-youtube"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
